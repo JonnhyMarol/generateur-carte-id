@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Carte d'identité Scout</title>
+<style>
+  body { 
+    font-family: Arial, sans-serif; 
+    max-width: 450px; 
+    margin: auto; 
+    padding: 20px; 
+    background: #f0f8ff;
+  }
+  h1 {
+    text-align: center;
+    color: #2e8b57;
+  }
+  form {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.1);
+  }
+  label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: #333;
+  }
+  input, select {
+    width: 100%;
+    padding: 6px;
+    margin-top: 4px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+  button {
+    margin-top: 15px;
+    width: 100%;
+    padding: 10px;
+    background-color: #2e8b57;
+    color: white;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #246b45;
+  }
+  .card {
+    margin-top: 25px;
+    border: 2px solid #2e8b57;
+    border-radius: 12px;
+    padding: 20px;
+    background: white;
+    text-align: center;
+    box-shadow: 0 0 12px rgba(46,139,87,0.4);
+  }
+  .card img {
+    width: 80px;
+    margin-bottom: 15px;
+  }
+  .card h2 {
+    margin-bottom: 15px;
+    color: #2e8b57;
+  }
+  .card p {
+    margin: 5px 0;
+    font-size: 16px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Générateur de carte d'identité Scout</h1>
+
+<form id="scoutForm">
+  <label>Nom:
+    <input type="text" id="nom" required />
+  </label>
+  
+  <label>Prénom:
+    <input type="text" id="prenom" required />
+  </label>
+  
+  <label>Région:
+    <input type="text" id="region" required />
+  </label>
+  
+  <label>Unité:
+    <input type="text" id="unite" required />
+  </label>
+  
+  <label>Branche scout:
+    <select id="branche" required>
+      <option value="">-- Choisir --</option>
+      <option value="Louveteau">Louveteau</option>
+      <option value="Éclaireur">Éclaireur</option>
+      <option value="Pionnier">Pionnier</option>
+      <option value="Routier">Routier</option>
+      <option value="Chef">Chef</option>
+    </select>
+  </label>
+  
+  <label>Grade:
+    <input type="text" id="grade" placeholder="Ex: Promesse, Aspirant..." required />
+  </label>
+  
+  <label>Date de naissance:
+    <input type="date" id="dob" required />
+  </label>
+  
+  <label>Numéro scout:
+    <input type="text" id="numero" required />
+  </label>
+  
+  <button type="submit">Générer la carte</button>
+</form>
+
+<div id="carte" class="card" style="display:none;">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Scout_badge_-_fleur-de-lis.svg/1024px-Scout_badge_-_fleur-de-lis.svg.png" alt="Logo Scout" />
+  <h2>Carte d'identité Scout</h2>
+  <p><strong>Nom :</strong> <span id="carteNom"></span></p>
+  <p><strong>Prénom :</strong> <span id="cartePrenom"></span></p>
+  <p><strong>Région :</strong> <span id="carteRegion"></span></p>
+  <p><strong>Unité :</strong> <span id="carteUnite"></span></p>
+  <p><strong>Branche :</strong> <span id="carteBranche"></span></p>
+  <p><strong>Grade :</strong> <span id="carteGrade"></span></p>
+  <p><strong>Date de naissance :</strong> <span id="carteDob"></span></p>
+  <p><strong>Numéro scout :</strong> <span id="carteNumero"></span></p>
+</div>
+
+<script>
+  const form = document.getElementById('scoutForm');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    document.getElementById('carteNom').textContent = document.getElementById('nom').value;
+    document.getElementById('cartePrenom').textContent = document.getElementById('prenom').value;
+    document.getElementById('carteRegion').textContent = document.getElementById('region').value;
+    document.getElementById('carteUnite').textContent = document.getElementById('unite').value;
+    document.getElementById('carteBranche').textContent = document.getElementById('branche').value;
+    document.getElementById('carteGrade').textContent = document.getElementById('grade').value;
+    document.getElementById('carteDob').textContent = document.getElementById('dob').value;
+    document.getElementById('carteNumero').textContent = document.getElementById('numero').value;
+    document.getElementById('carte').style.display = 'block';
+  });
+</script>
+
+</body>
+</html>
